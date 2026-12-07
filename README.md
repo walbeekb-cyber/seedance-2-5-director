@@ -1,101 +1,38 @@
-# Seedance 2.5 Director — Public Agent Skill
+# Seedance 2.5 Director | EVRYNTH
+**Version 3.0.0 · MIT · Portable Agent Skill**
 
-A production-directing skill for Seedance video generation. It routes the user's request into the right production grammar, plans references and continuity, compiles practical Seedance prompts, and repairs failed generations without blindly rewriting everything.
+An AI video directing framework for turning a brief into a production-ready prompt, reference plan, storyboard, shot list or targeted repair. It can optionally render with an authorized Seedance-compatible tool; it does not include a video model or require a paid account for planning.
 
-## What it handles
+## What makes it different
+- Directs commercials, UGC, anime, live-action narrative, fashion, music videos and educational demos.
+- Uses reference roles and USE/IGNORE contracts, asset precedence, candidate testing, and state-specific references rather than generic prompt bloat.
+- Compiles camera paths, observable motion, blocking and cut-to-cut continuity.
+- Plans editing, extensions, connected scenes and long-form sequences with a continuity ledger.
+- Diagnoses failures locally; changes one variable at a time.
+- Separates confirmed provider capabilities from model-level capabilities. Optional rendering is cost- and permission-gated.
 
-- cinematic commercials and product films
-- creator-style / UGC ads
-- anime and stylized films
-- live-action narrative scenes
-- natural social-media realism and clearly-adult glamour content
-- fashion and beauty editorials
-- music videos and performance clips
-- reference-to-video / multimodal workflows
-- video editing and extension
-- state changes (dry/wet, outfit changes, damage states, props open/closed)
-- match cuts and clip-to-clip continuity
-- choreography and hand/object interaction
-- blocking maps, storyboards, clay/white-model or schematic references when supported
-- systematic repair of identity, wardrobe, prop, geography, camera, motion, lighting and realism failures
+## Get started
+See [INSTALL.md](INSTALL.md) for Codex, Claude Code, ChatGPT (eligible workspaces), Agensi and generic Agent Skills clients. Keep the skill folder and bundled reference files together.
 
-## Why this is a skill instead of one giant prompt
+Try:
+- "Use Seedance 2.5 Director to plan a 15-second headphone commercial using these references."
+- "Make a natural 9:16 phone-style product clip. Prompt only."
+- "Create a connected 45-second narrative with shot prompts and continuity states."
+- "Diagnose this clip's face drift and repair only the affected scope."
+- "Render this approved shot with Seedance 2.5 if available; quote the cost first."
 
-The open Agent Skills format uses progressive disclosure: a compact `SKILL.md` is loaded when relevant, while specialized reference files are read only when needed. That keeps general prompts lightweight but allows deep production logic for complex work.
+## Package
+SKILL.md is the entry point; references/ contains optional genre, asset, editing, execution and QA modules; templates/ contains the reusable production plan. README, INSTALL, CHANGELOG and LICENSE accompany the distribution. Developer scripts, tests, CI and publication instructions are not required at runtime.
 
-## Repository structure
+## Compatibility and limitations
+The workflow is provider-independent, but settings, reference tags, modes and tools vary. The skill does not guarantee identity, physical correctness, exact timing, legible text, or perfect audio sync. Use real footage or post-production for exact claims, logos, captions, and critical technical details. No API credentials, scripts or dependencies are needed for prompt-only mode. External generation requires an authorized provider and may cost money.
 
-```text
-seedance-2-5-director/
-├── SKILL.md
-├── README.md
-├── INSTALL.md
-├── CHANGELOG.md
-├── LICENSE
-├── references/
-│   ├── PRODUCTION_ROUTER.md
-│   ├── REFERENCE_ARCHITECTURE.md
-│   ├── COMMERCIAL.md
-│   ├── ANIME_STYLIZED.md
-│   ├── SOCIAL_REALISM.md
-│   ├── NARRATIVE.md
-│   ├── FASHION_BEAUTY.md
-│   ├── MUSIC_VIDEO.md
-│   ├── REPAIR.md
-│   ├── CAPABILITY_NOTES.md
-│   └── EXAMPLES.md
-└── scripts/
-    └── validate_structure.py
-```
+The prompting layer is informed by the official [ModelArk prompting guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide) and [Dreamina guide](https://dreamina.capcut.com/nl-nl/seedance/seedance-2-5-prompt); original EVRYNTH recipes are in [prompt craft](references/PROMPT_CRAFT.md). ModelArk-specific constraints are isolated in [its optional adapter](references/MODELARK_ADAPTER.md). No external prompt-optimizer installation is required.
 
-## The key design idea
+See [capability notes](references/CAPABILITY_NOTES.md) for official sources and the distinction between model and provider. This is an independent community skill, not an official product of ByteDance, Agensi, OpenAI or Anthropic.
 
-**Prompt complexity follows production complexity.**
-
-A one-take social clip should stay short. A reference-heavy ad with two characters, props, wardrobe states, matched transitions, voice, camera reference and precise blocking deserves a structured production plan.
-
-## Quick use
-
-After installing, ask normally:
-
-- `Use Seedance 2.5 Director to turn this product brief and references into a 15-second ad.`
-- `Make this anime fight readable and preserve both character model sheets.`
-- `Make this adult creator reel feel natural and not AI-generated.`
-- `Diagnose why the face and outfit drift in this generation, then repair only the failing parts.`
-- `Plan the references I should create before generating this 4-scene film.`
-
-The agent can also activate the skill automatically when its description matches the task, depending on the client.
-
-## Installation
-
-See [`INSTALL.md`](./INSTALL.md) for ChatGPT, Codex, Claude Code, and generic Agent Skills clients.
-
-## Seedance capability caveat
-
-Seedance 2.5 availability and exposed controls can differ by product surface/provider. The skill intentionally uses a **capability gate**: it never assumes that a 2.5 feature or exact input limit is available just because another surface advertises it. Directing logic remains valid even when the UI exposes a smaller subset of controls. See `references/CAPABILITY_NOTES.md`.
-
-## Research basis
-
-The workflow combines:
-
-1. ByteDance Seed's official Seedance multimodal/reference/editing principles.
-2. Current Seedance 2.5 product/reporting material, treated conservatively where rollout claims conflict.
-3. Production learnings from iterative Seedance workflows: asset candidate testing, reference role isolation, state sheets, connected shot lists, local/global repair, choreography, spatial schematics and match-cut contracts.
-4. The Agent Skills open standard and OpenAI Skills guidance.
-
-Primary standards/docs:
-
-- Agent Skills specification: https://agentskills.io/specification
-- OpenAI Academy — Using skills: https://openai.com/academy/skills/
-- OpenAI Help — Skills in ChatGPT: https://help.openai.com/en/articles/20001066
-- ByteDance Seedance 2.0: https://seed.bytedance.com/en/seedance2_0
-- ByteDance Seedance 2.0 launch: https://seed.bytedance.com/blog/seedance-2-0-official-launch
-
-2.5 product/status references:
-
-- Dreamina/CapCut Seedance 2.5: https://dreamina.capcut.com/seedance/seedance-2-5
-- Business Insider report on the July 31, 2026 Seedance 2.5 launch/update and 30-second generation: https://www.businessinsider.com/seedance-bytedance-education-push-study-app-gauth-ai-animations-2026-7
+## Development
+Install development dependencies and run the checks described in INSTALL.md. The test corpus is a manual agent-evaluation specification, not proof of actual model performance. See the repository's tests/ directory for evaluation cases and release criteria.
 
 ## License
-
-MIT.
+MIT; copyright (c) 2026 walbeekb-cyber. EVRYNTH is the publisher label; the existing copyright notice is retained.

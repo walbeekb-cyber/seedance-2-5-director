@@ -79,3 +79,6 @@ Voice references should normally be isolated to voice character and dialogue del
 When two assets touch the same dimension, declare precedence:
 
 `@image1 controls identity; @image2 controls wardrobe. If they conflict, preserve @image1 face/body and apply @image2 clothing only.`
+
+## Semantic references versus timeline anchors
+A semantic reference controls selected attributes; a strict first/last frame controls a boundary image and may constrain the canvas. A collage storyboard is a high-level narrative guide, not a series of exact anchors. Separate keyframe images give more control when the provider supports them. Read ADVANCED_REFERENCES.md for an ordered slot map and temporal mapping. For references that jointly define one actor, group the assets by actor and dimension, avoiding duplicate characters. Rebuild slot numbers per generation unit, not globally.

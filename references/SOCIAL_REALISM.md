@@ -1,10 +1,10 @@
-# Social Realism / UGC / Adult Glamour Module
+# Social Realism / UGC Module
 
 ## Objective
 
-Create footage that feels plausibly captured by a real adult creator or friend with a phone/camera, not like a glossy synthetic commercial.
+Create footage that feels plausibly captured by a real creator or friend with a phone/camera, not like a glossy synthetic commercial.
 
-For adult-glamour or thirst-trap style requests, keep the subject clearly adult and keep direction non-explicit. Attractiveness can come from styling, posture, gaze, body language, framing, and timing without explicit sexual action.
+Use age-appropriate, non-explicit styling. For product UGC, distinguish fictional demonstrations from genuine testimonials. Never imply a real person's endorsement without authorization.
 
 ## Anti-AI realism principles
 

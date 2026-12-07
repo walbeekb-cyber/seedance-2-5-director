@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 — 2026-12-07
+
+- Incorporated December 2026 official ModelArk and Dreamina prompting guidance into original prompt craft, advanced reference, audiovisual and ModelArk adapter modules.
+- Added explicit first/last-frame and bridge modes, locked-versus-unlocked reference planning, positive-first prompt compression and task-intent error recovery.
+- Expanded agent evaluation coverage for reference slot mapping, locked parameters, audio and provider-specific failures.
+
+- Updated official Seedance 2.5 capability notes and added provider-specific capability verification.
+- Added explicit director/production modes, bounded paid execution and optional Agensi adapter, privacy/rights and untrusted-input handling.
+- Added technical/demo, asset development, editing/extension, long-form continuity and production QA modules.
+- Expanded worked examples and reusable shot/asset plan template; made all reference modules discoverable.
+- Corrected current installation paths, maintained MIT license, and prepared independent EVRYNTH distribution branding.
+- Added developer validation, regression fixtures, deterministic ZIP packaging and CI configuration. Live agent evaluations and marketplace scans are separate release gates.
+
 ## 2.0.0 — 2026-08-11
 
 - Rebuilt the skill as a public, portable Agent Skill using progressive disclosure.
