@@ -8,7 +8,7 @@ import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
-from validate_structure import validate, NAME
+from validate_structure import validate, NAME, REQUIRED, MODULES
 from build_distribution import build
 
 class DistributionTests(unittest.TestCase):
@@ -36,7 +36,8 @@ class DistributionTests(unittest.TestCase):
                     prefix = "" if i == 0 else NAME + "/"
                     self.assertIn(prefix + "SKILL.md", z.namelist())
                     self.assertIn(prefix + "LICENSE", z.namelist())
-                    self.assertEqual(len(z.namelist()), 22)
+                    expected = REQUIRED | {"references/" + n + ".md" for n in MODULES}
+                    self.assertEqual(set(z.namelist()), {prefix + path for path in expected})
                     self.assertFalse(any("scripts/" in n or ".github/" in n or "tests/" in n for n in z.namelist()))
                     self.assertIsNone(z.testzip())
             self.assertEqual(hashes, [hashlib.sha256(p.read_bytes()).hexdigest() for p in build(ROOT, Path(d))])

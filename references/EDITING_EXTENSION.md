@@ -19,3 +19,10 @@ Create a sequence ledger with target total duration, shot IDs, time ranges, clip
 
 ## Repair
 If local edit causes global drift, restore original source and reduce changed scope. If extension resets, re-anchor at an approved final frame and simplify the next action. Log each trial, compare to prior accepted version, and stop at authorized retry limit.
+
+## Intent, lock and direction checks
+The input-role configuration and the prompt must describe the same job. A semantic video reference for motion/style is not automatically a source to be edited. When the request is a new clip, use language such as "create a new scene; use the reference for movement only." When editing, identify the actual target video, change and range; when extending, explicitly identify the source and direction. Do not combine incompatible create/edit/extend commands into a single tool call.
+
+Forward extension begins where the source ends; backward extension ends where the source begins. For a backwards extension, derive the opening image of the source, then choreograph a believable lead-in that reaches the opening pose, framing, motion and sound state. For a bridge between two clips, identify outgoing frame A and incoming frame B, duration, direction, visual transition and audio bridge. If no native bridge exists, plan a standalone connective shot and editorial join. Do not re-render or replace approved source clips without instruction.
+
+If an input locks dimensions or duration, do not pretend changing the prompt overrides the locked value. Offer reframing or an unlocked reference workflow with its fidelity tradeoffs. For timeline-sensitive work inspect actual frame counts or editing metadata where available; approximate API duration alone is not a frame-accurate measurement.

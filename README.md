@@ -27,6 +27,8 @@ SKILL.md is the entry point; references/ contains optional genre, asset, editing
 ## Compatibility and limitations
 The workflow is provider-independent, but settings, reference tags, modes and tools vary. The skill does not guarantee identity, physical correctness, exact timing, legible text, or perfect audio sync. Use real footage or post-production for exact claims, logos, captions, and critical technical details. No API credentials, scripts or dependencies are needed for prompt-only mode. External generation requires an authorized provider and may cost money.
 
+The prompting layer is informed by the official [ModelArk prompting guide](https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide) and [Dreamina guide](https://dreamina.capcut.com/nl-nl/seedance/seedance-2-5-prompt); original EVRYNTH recipes are in [prompt craft](references/PROMPT_CRAFT.md). ModelArk-specific constraints are isolated in [its optional adapter](references/MODELARK_ADAPTER.md). No external prompt-optimizer installation is required.
+
 See [capability notes](references/CAPABILITY_NOTES.md) for official sources and the distinction between model and provider. This is an independent community skill, not an official product of ByteDance, Agensi, OpenAI or Anthropic.
 
 ## Development

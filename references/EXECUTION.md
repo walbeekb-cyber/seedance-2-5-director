@@ -17,3 +17,6 @@ Read https://www.agensi.io/docs/skills-that-use-tools and https://www.agensi.io/
 
 ## Handoff
 Report: clip ID, model/provider, requested versus actual settings, status, returned file/link, cost if known, QA status and recommended next action. Keep prompts and reference maps available for reproducibility. Only claim facts confirmed by the tool or inspected output.
+
+## Provider intent preflight
+If using BytePlus ModelArk directly, consult MODELARK_ADAPTER.md before resolving the live API schema. For any provider, ensure model variant, reference role, task intent and output settings agree before submitting. If the provider returns a task-type mismatch or constraint error, correct the semantic/parameter conflict rather than rewriting the scene or blindly retrying. Do not pass an optional setting merely because another provider supports it. A draft-preview option is still a generation and may incur costs; quote and obtain authorization first.

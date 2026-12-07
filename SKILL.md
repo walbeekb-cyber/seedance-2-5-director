@@ -28,6 +28,12 @@ Infer reasonable creative defaults for reversible choices; state material assump
 
 For simple requests, provide a copy-ready prompt and any required settings separately. For complex requests, first identify the target duration and format, generation units, asset IDs, required vs optional references, continuity locks, prompts per shot, transitions, audio and post-production notes. Use [production templates](templates/PRODUCTION_PLAN.md) and [asset development](references/ASSET_DEVELOPMENT.md) only when useful. Never use invented assets as if already attached.
 
+## Prompting protocol (official-documentation-informed)
+
+Before compiling, choose the actual task semantics: new generation with free references, anchored first/last frames, source-video edit, forward/backward extension, or a supported transition between clips. Do not mix task-triggering phrases accidentally. Consult [prompt craft](references/PROMPT_CRAFT.md) for positive-first writing, precise temporal grammar, prompt compression and examples; use [advanced reference control](references/ADVANCED_REFERENCES.md) for keyframes, storyboards, clay and source mapping. Read [audiovisual direction](references/AUDIOVISUAL.md) for speech, sound or music. For ModelArk-specific requests only, read [ModelArk adapter](references/MODELARK_ADAPTER.md) and validate the actual endpoint schema.
+
+Separate a human-readable production plan from the final model-facing prompt and the provider settings. Lead with the core visual event, then write observable instructions. Use positive desired behavior by default; reserve explicit exclusions for meaningful constraints (such as no subtitles, no music, no cuts) or a known failure. Do not fill the prompt with quality adjectives, arbitrary weights, hidden reasoning, or unsupported command syntax. If a reference already communicates a detail accurately, bind it to its role rather than restating the entire asset. Include enough context to identify which subject acts, where, how, and when.
+
 ## Core laws
 
 1. **Prompt complexity follows production complexity.** Keep a simple one-take compact. Expand only when the production genuinely needs more control.
@@ -65,9 +71,11 @@ Read `references/PRODUCTION_ROUTER.md` when genre choice or hybrid routing matte
 Internally classify the Seedance task:
 
 - **TEXT_TO_VIDEO** — no external identity/motion asset is required.
+- **FIRST_FRAME / FIRST_LAST_FRAME** — input images anchor opening/closing state; strict parameter-based anchors may lock output aspect ratio. Distinguish from semantic keyframes.
 - **REFERENCE_TO_VIDEO / OMNI_REFERENCE** — references define identity, wardrobe, props, location, motion, sound, style, blocking, or composition.
 - **VIDEO_EDIT** — preserve the existing clip except for explicitly requested changes.
-- **VIDEO_EXTENSION** — inherit the source clip's final state, pose, lighting, camera velocity, direction, and sound logic; continue instead of restarting.
+- **VIDEO_EXTENSION** — forward: inherit final state and continue; backward: build a preceding beat that lands on the source opening state. Use explicit direction.
+- **BRIDGE / TRANSITION** — connect the end of one clip to the beginning of another without changing the source clips; native support is provider-dependent.
 
 Do not rely on the label name alone. Product UIs can rename modes. For edits, extensions, multi-clip storytelling or start/end-frame workflows read [editing and extension](references/EDITING_EXTENSION.md). An image-to-video start frame is a framing/state constraint, not necessarily an identity reference; distinguish the two.
 
@@ -180,7 +188,7 @@ Concrete failure prevention, not generic negative-prompt spam.
 
 ## Timing and stages
 
-Use whole-second ranges for readable planning unless the user requests frame-accurate timing.
+Use whole-second ranges by default, or named shots for an editorial sequence. Keep timed ranges contiguous, covering the whole clip. Use a single time point for a cut or effect cue and relative timing only when it clarifies a continuous action. Do not expect frame-accurate or high-frequency timing from prose; use source motion, exact edit tools or post-production for that.
 
 Do not add stages to a continuous motion that is clearer as one sentence. Add stages when there are distinct beats, prop interactions, dialogue turns, state transitions, camera changes, sync moments, or transition contracts.
 
@@ -230,7 +238,7 @@ Prefer concrete terms such as:
 - static locked-off wide
 - rack focus from foreground object to face
 
-Avoid impossible combinations unless intentionally surreal.
+Avoid impossible combinations unless intentionally surreal. Pair specialist camera terms with a plain description of the visible result; for example, a rack focus transfers sharpness from the foreground to the subject behind it. For transitions specify timing, visual trigger, transition method and target framing.
 
 ## Continuity and transitions
 
@@ -289,6 +297,10 @@ Load only the primary module and at most two relevant secondary modules. For mis
 - Tool execution, permissions and costs: `references/EXECUTION.md`
 - Quality scoring and production handoff: `references/QUALITY_ASSURANCE.md`
 - Examples and worked use cases: `references/EXAMPLES.md` (when a matching pattern helps)
+- Prompt composition and optimization: `references/PROMPT_CRAFT.md`
+- Keyframes, storyboards and clay: `references/ADVANCED_REFERENCES.md`
+- Dialogue, audio and music: `references/AUDIOVISUAL.md`
+- ModelArk-specific parameters and error handling: `references/MODELARK_ADAPTER.md`
 - Complex project template: `templates/PRODUCTION_PLAN.md`
 
 ## Repair mode
@@ -338,6 +350,9 @@ Before outputting a prompt, check the following. For multi-shot or production wo
 - Is the final frame usable for the next cut/extension if continuity matters?
 - Are only likely failure modes listed in `[AVOID]`?
 - Are unsupported Seedance controls avoided?
+- Does the task intent match the selected reference roles and any locked parameters?
+- Does each actor's dialogue/action have a clear owner, and do audio exclusions match the user request?
+- Is the prompt free of conflicting timing, inherited-source contradictions, redundant prose and unsupported syntax?
 
 ## Output modes
 

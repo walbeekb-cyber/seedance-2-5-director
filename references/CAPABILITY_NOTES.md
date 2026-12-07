@@ -22,3 +22,15 @@ Sources:
 - https://www.agensi.io/docs/skills-that-use-tools
 
 Do not browse or call tools solely to verify model capabilities if the task only needs a portable prompt. Verify when a setting or execution actually depends on them.
+
+## Official prompting and API research (reviewed 2026-12-07)
+ModelArk documents separate semantic-reference and anchored-input workflows, explicit edit/extend task selection, model-specific output and input requirements. Standard 2.5 and 2.5 Flash are distinct; Flash has lower reference counts and output-resolution choices. See MODELARK_ADAPTER.md for the provider-specific snapshot; never assume these fields exist on Agensi, Higgsfield or another wrapper.
+
+Primary references:
+- https://docs.byteplus.com/en/docs/modelark/seedance-2-5-prompt-guide
+- https://docs.byteplus.com/en/docs/ModelArk/seedance-2-5
+- https://docs.byteplus.com/en/docs/modelark/create-video-generation-task-api
+- https://dreamina.capcut.com/nl-nl/seedance/seedance-2-5-prompt
+- https://docs.byteplus.com/en/docs/ModelArk/ark-document-skills
+
+BytePlus also offers an independent prompt optimizer named sd25-pe. This skill does not bundle, install, execute or depend on it. Its existence is noted for comparison; EVRYNTH provides original directing, production and QA workflows. All examples in the new modules are original illustrative examples, not claimed render results.
