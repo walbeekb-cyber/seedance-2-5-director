@@ -77,3 +77,30 @@ Headphones remain exact; right ear cup stays seated in the same orientation; war
 [CAMERA & PERFORMANCE]
 Body-rig / snorricam relationship fixed to the runner so the right ear cup stays near frame center while track/background streak laterally with motion blur. Runner's shoulders and jaw show believable impact from stride; product itself remains stable.
 ```
+
+## 4. Local edit (supported provider only)
+User: "In this 10-second clip, change the red scarf to navy between 3 and 6 seconds, keeping everything else."
+Plan: confirm source and time range. Native edit if available. CHANGE: scarf fabric color only during 3–6s; preserve weave, drape, contact, face, background, camera, audio and frames outside range. Ask whether the scarf should revert after 6s if the state transition is unclear. If no native edit exists, suggest compositing or a clearly labeled regeneration with fidelity caveat.
+
+## 5. Extension
+User: "Continue the attached hallway shot for 5 seconds."
+Inspect last frame and preceding motion if available; do not invent them. Suppose the approved clip ends on a figure walking away under cool practical lights, moving screen-right, with a slow forward camera. Continue from that exact state: the figure slows at the doorway, rests one hand on the handle and stops before opening it; preserve screen direction, light and camera momentum. Use actual last frame if extension is unavailable but start-frame input is supported. Quote and obtain authorization before a paid render.
+
+## 6. Music performance
+User: "Make a 12-second performance clip to this original track."
+Map actual audio cues if accessible; otherwise request timestamps or label illustrative timing. Example: 0–4s intimate verse, one restrained shoulder move; 4–8s build with measured push-in; 8–12s chorus hit, performer turns toward camera with one defined gesture. Keep wardrobe, stage, mic hand and direction consistent. Do not claim exact beat synchronization without inspected audio.
+
+## 7. Technical demo
+User: "Explain how this fictional magnetic case opens."
+Use TECHNICAL_DEMO.md; verify the actual mechanism if it is a real product. A locked-off macro shows the closed seam, fingers lift the designated tab, then the open case holds steady. Add exact labels in post; do not invent technical claims.
+
+## 8. Multi-clip continuity
+User: "Plan a 45-second 9:16 ad on a provider limited to 15 seconds per clip."
+Three 15-second units: introduce problem, demonstrate approved product action, conclude with payoff. Set matching start/end object states; choose one reference for product geometry, one for location and one for performer when needed. Use a single sound/edit timeline and an explicit cut between units. Leave exact logo and CTA to post. No paid calls for a planning request.
+
+## 9. Provider not available
+User: "Render the concept with Seedance 2.5 now." No supported tool is exposed.
+Return the finished prompt, asset map and recommended settings, explicitly state no video was generated. Do not silently replace Seedance with another model or ask for an API key.
+
+## 10. UGC ad with authorization boundary
+User: "Make three paid test variations of this product clip." Draft three controlled variations (change camera, then performance, then opening hook only), price exact batch using the actual tool, request approval for total cost and reference transfer if required, and stop at the approved count. No fabricated testimonial or endorsements.
